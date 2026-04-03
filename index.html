@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISYADH - MEDIA HUB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;800&family=Space+Grotesk:wght@300;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES & PALETTE (Sesuai aslinya) --- */
+        :root {
+            --bg-color: #e0e0e0;
+            --main-black: #0a0a0a;
+            --card-bg: #ffffff;
+            
+            --accent-primary: #6a0dad;  
+            --accent-secondary: #ccff00; 
+            --accent-tertiary: #00f3ff;  
+            
+            --border-width: 3px;
+            --font-head: 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-head);
+            background-color: var(--bg-color);
+            color: var(--main-black);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* --- DECORATION & NOISE --- */
+        .bg-noise {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: -1;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1IiBoZWlnaHQ9IjUiPgo8cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjZmZmIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMwMDAiLz4KPC9zdmc+');
+        }
+
+        .floating-shape {
+            position: fixed;
+            z-index: -2;
+            border: 2px solid var(--main-black);
+            background: var(--accent-tertiary);
+            opacity: 0.6;
+        }
+        .shape-1 { width: 120px; height: 120px; top: 10%; left: -30px; border-radius: 0; transform: rotate(15deg); }
+        .shape-2 { width: 150px; height: 150px; bottom: 15%; right: -40px; transform: rotate(45deg); background: var(--accent-primary); border-radius: 50%; }
+
+        /* --- MARQUEE --- */
+        .marquee-top {
+            background: var(--main-black);
+            color: var(--card-bg);
+            padding: 10px 0;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-bottom: var(--border-width) solid var(--accent-secondary);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content { display: inline-block; animation: scrollLeft 15s linear infinite; }
+        @keyframes scrollLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(5px);
+            border-bottom: var(--border-width) solid var(--main-black);
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .brand-glitch {
+            font-weight: 900; font-size: 1.5rem; letter-spacing: -1px;
+            position: relative;
+            color: var(--main-black);
+            text-transform: uppercase;
+        }
+        .brand-glitch::before {
+            content: attr(data-text); position: absolute; left: 2px; text-shadow: -1px 0 var(--accent-tertiary);
+            top: 0; color: var(--main-black); background: var(--bg-color); overflow: hidden; clip: rect(0, 900px, 0, 0); animation: glitch 2s infinite linear alternate-reverse;
+        }
+        @keyframes glitch { 0% { clip: rect(20px, 9999px, 10px, 0); } 100% { clip: rect(50px, 9999px, 80px, 0); } }
+
+        /* --- CONTAINER & CARD --- */
+        .container { max-width: 550px; margin: 30px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 30px; }
+
+        .cyber-card {
+            background: var(--card-bg);
+            border: var(--border-width) solid var(--main-black);
+            box-shadow: 8px 8px 0 var(--main-black); 
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screw { position: absolute; font-family: monospace; font-weight: bold; font-size: 1.2rem; pointer-events: none; }
+        .top-left { top: 5px; left: 10px; } .top-right { top: 5px; right: 10px; }
+        .bottom-left { bottom: 5px; left: 10px; } .bottom-right { bottom: 5px; right: 10px; }
+
+        /* HEADER VISUAL (DIKEMBALIKAN KE UNGU SESUAI ASLI) */
+        .card-header-visual {
+            background: var(--accent-primary);
+            padding: 30px 20px 20px 20px;
+            border-bottom: var(--border-width) solid var(--main-black);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-section { display: flex; align-items: center; gap: 15px; }
+
+        .avatar-img {
+            width: 60px; height: 60px;
+            border: 3px solid var(--main-black);
+            background: #fff;
+            border-radius: 0; 
+            box-shadow: 4px 4px 0 var(--accent-tertiary);
+            object-fit: cover; 
+            flex-shrink: 0;
+        }
+
+        .profile-info { display: flex; flex-direction: column; }
+        .user-role { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-tertiary); font-weight: bold; letter-spacing: 1px; }
+        .user-action { font-weight: 900; color: #fff; font-size: 1.1rem; text-transform: uppercase; line-height: 1.1; }
+
+        .decor-lines { font-family: var(--font-mono); color: rgba(255,255,255,0.2); font-weight: 900; font-size: 1.5rem; letter-spacing: -2px; flex-shrink: 0; }
+
+        /* --- MENU SECTION --- */
+        .card-body { padding: 25px; display: flex; flex-direction: column; gap: 15px; }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            width: 100%; 
+            padding: 15px;
+            border: 3px solid var(--main-black);
+            background: var(--card-bg); 
+            color: var(--main-black);
+            text-decoration: none;
+            box-shadow: 5px 5px 0 var(--main-black); 
+            transition: 0.1s;
+            cursor: pointer;
+            gap: 15px; /* Jarak pas anti-sempit */
+        }
+
+        .menu-btn:active { 
+            transform: translate(3px, 3px); 
+            box-shadow: 2px 2px 0 var(--main-black); 
+        }
+
+        .menu-btn:hover {
+            background: var(--accent-secondary); /* Warna lime saat disentuh agar sama dengan cyber-button asli */
+        }
+
+        .menu-icon {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--main-black);
+            background: #fff;
+            color: var(--main-black);
+            flex-shrink: 0; /* Kunci icon agar tidak patah */
+            transition: 0.1s;
+        }
+
+        .menu-btn:hover .menu-icon {
+            background: var(--main-black);
+            color: var(--accent-secondary);
+        }
+
+        .menu-text {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Teks ambil sisa ruang */
+            justify-content: center;
+        }
+
+        .menu-text h3 {
+            font-weight: 900;
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 3px;
+        }
+
+        .menu-text p {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: bold;
+            opacity: 0.8;
+            line-height: 1.2;
+        }
+
+        .arrow-icon {
+            font-family: var(--font-mono);
+            font-weight: 900;
+            font-size: 1.5rem;
+            flex-shrink: 0; /* Kunci panah agar tidak turun ke bawah */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-noise"></div>
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+
+    <div class="marquee-top">
+        <div class="marquee-content">
+            ALL-IN-ONE MEDIA HUB • TIKTOK DOWNLOADER • HD FOTO • VIDEO TO AUDIO • AESTHETIC AUDIO EDITOR • RISYADH •
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="brand-glitch" data-text="RISYADH">Risyadh</div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="cyber-card main-card">
+            <div class="screw top-left">+</div>
+            <div class="screw top-right">+</div>
+            <div class="screw bottom-left">+</div>
+            <div class="screw bottom-right">+</div>
+
+            <div class="card-header-visual">
+                <div class="profile-section">
+                    <img src="https://files.catbox.moe/1yu7kn.jpg" alt="User Profile" class="avatar-img">
+                    <div class="profile-info">
+                        <span class="user-role">SYSTEM ONLINE</span>
+                        <span class="user-action">MEDIA HUBKIT</span>
+                    </div>
+                </div>
+                <div class="decor-lines">///</div>
+            </div>
+            
+            <div class="card-body">
+                
+                <a href="https://risyadhdownloader.vercel.app/" class="menu-btn">
+                    <div class="menu-icon">📱</div>
+                    <div class="menu-text">
+                        <h3>TikTok Downloader</h3>
+                        <p>NO WATERMARK / FAST DL</p>
+                    </div>
+                    <div class="arrow-icon">></div>
+                </a>
+
+                <a href="https://risyadhai.vercel.app/" class="menu-btn">
+                    <div class="menu-icon">✨</div>
+                    <div class="menu-text">
+                        <h3>Image Enhancer</h3>
+                        <p>UPSCALE TO HD RESOLUTION</p>
+                    </div>
+                    <div class="arrow-icon">></div>
+                </a>
+
+                <a href="https://risyadhextract.vercel.app/" class="menu-btn">
+                    <div class="menu-icon">🎬</div>
+                    <div class="menu-text">
+                        <h3>Video to Audio</h3>
+                        <p>EXTRACT MP4 TO MP3</p>
+                    </div>
+                    <div class="arrow-icon">></div>
+                </a>
+
+                <a href="https://risyadhaudioedit.vercel.app/" class="menu-btn">
+                    <div class="menu-icon">🎵</div>
+                    <div class="menu-text">
+                        <h3>Aesthetic Editor</h3>
+                        <p>SLOWED, REVERB & NIGHTCORE</p>
+                    </div>
+                    <div class="arrow-icon">></div>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
